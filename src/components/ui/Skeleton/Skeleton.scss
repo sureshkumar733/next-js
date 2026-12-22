@@ -1,0 +1,35 @@
+@use 'abstracts' as *;
+
+.nova-skeleton {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    var(--nova-skeleton-base) 25%,
+    var(--nova-skeleton-highlight) 50%,
+    var(--nova-skeleton-base) 75%
+  );
+  background-size: 200% 100%;
+  animation: nova-shimmer 1.4s ease-in-out infinite;
+
+  &--text {
+    border-radius: nova-radius('xs');
+    height: 14px;
+  }
+
+  &--rect {
+    border-radius: nova-radius('md');
+  }
+
+  &--circle {
+    border-radius: nova-radius('circle');
+  }
+}
+
+@keyframes nova-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

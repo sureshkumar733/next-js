@@ -1,0 +1,97 @@
+@use 'abstracts' as *;
+
+.nova-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: nova-space('4');
+
+  &__list {
+    display: flex;
+    align-items: center;
+    gap: nova-space('1');
+    overflow-x: auto;
+    @include nova-scrollbar(4px);
+
+    &--underline {
+      border-bottom: 1px solid var(--nova-divider-color);
+      gap: nova-space('4');
+    }
+
+    &--contained {
+      background-color: var(--nova-surface-subtle);
+      padding: nova-space('1');
+      border-radius: nova-radius('md');
+      width: fit-content;
+      max-width: 100%;
+    }
+  }
+
+  &__tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: nova-space('2');
+    padding: nova-space('2') nova-space('3');
+    border: none;
+    background: transparent;
+    color: var(--nova-text-secondary);
+    font-family: inherit;
+    font-size: nova-font-size('sm');
+    font-weight: nova-font-weight('medium');
+    white-space: nowrap;
+    cursor: pointer;
+    border-radius: nova-radius('md');
+    transition: color $nova-transition-fast, background-color $nova-transition-fast,
+      box-shadow $nova-transition-fast;
+
+    &:hover:not(:disabled):not(&--active) {
+      color: var(--nova-text-primary);
+      background-color: var(--nova-surface-hover);
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    &--underline {
+      border-radius: 0;
+      padding: nova-space('2') nova-space('1') nova-space('3');
+
+      &:hover:not(:disabled):not(.nova-tabs__tab--active) {
+        background-color: transparent;
+      }
+
+      &.nova-tabs__tab--active {
+        color: var(--nova-primary);
+
+        &::after {
+          content: '';
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: -1px;
+          height: 2px;
+          background-color: var(--nova-primary);
+          border-radius: nova-radius('pill');
+        }
+      }
+    }
+
+    &--pills.nova-tabs__tab--active {
+      background-color: var(--nova-primary);
+      color: var(--nova-primary-contrast);
+      box-shadow: var(--nova-shadow-primary);
+    }
+
+    &--contained.nova-tabs__tab--active {
+      background-color: var(--nova-surface-card);
+      color: var(--nova-text-primary);
+      box-shadow: var(--nova-shadow-xs);
+    }
+  }
+
+  &__panel {
+    outline: none;
+  }
+}

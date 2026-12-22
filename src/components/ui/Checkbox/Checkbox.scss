@@ -1,0 +1,104 @@
+@use 'abstracts' as *;
+
+$nova-check-colors: ('primary', 'secondary', 'success', 'danger', 'warning', 'info');
+
+.nova-checkbox-field {
+  display: inline-flex;
+  flex-direction: column;
+  gap: nova-space('1');
+}
+
+.nova-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: nova-space('2');
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+
+  &--disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &__input {
+    @include nova-sr-only;
+  }
+
+  &__box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: nova-radius('xs');
+    border: 1.5px solid var(--nova-border-strong);
+    background-color: var(--nova-surface-input);
+    color: #ffffff;
+    transition: background-color $nova-transition-fast, border-color $nova-transition-fast,
+      box-shadow $nova-transition-fast;
+    flex-shrink: 0;
+
+    &--sm {
+      width: 16px;
+      height: 16px;
+      font-size: 11px;
+    }
+
+    &--md {
+      width: 18px;
+      height: 18px;
+      font-size: 13px;
+    }
+
+    &--lg {
+      width: 22px;
+      height: 22px;
+      font-size: 15px;
+    }
+  }
+
+  &__icon {
+    display: inline-flex;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity $nova-transition-fast, transform $nova-transition-fast;
+  }
+
+  &__input:checked + &__box &__icon,
+  &__input[data-indeterminate='true'] + &__box &__icon {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  &__input:focus-visible + &__box {
+    @include nova-focus-ring(var(--nova-primary));
+  }
+
+  &__input:checked + &__box,
+  &__input[data-indeterminate='true'] + &__box {
+    @each $color in $nova-check-colors {
+      &.nova-checkbox__box--#{$color} {
+        background-color: var(--nova-#{$color});
+        border-color: var(--nova-#{$color});
+      }
+    }
+  }
+
+  &--error &__box {
+    border-color: var(--nova-danger);
+  }
+
+  &__label {
+    font-size: nova-font-size('sm');
+    color: var(--nova-text-primary);
+  }
+
+  &__helper {
+    font-size: nova-font-size('xs');
+    color: var(--nova-text-secondary);
+    padding-left: 1.6rem;
+
+    &--error {
+      color: var(--nova-danger);
+    }
+  }
+}

@@ -1,0 +1,42 @@
+@use 'abstracts' as *;
+
+.nova-divider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  color: var(--nova-text-muted);
+  font-size: nova-font-size('xs');
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background-color: var(--nova-divider-color);
+  }
+
+  &--left::before {
+    flex: 0 0 24px;
+  }
+
+  &--right::after {
+    flex: 0 0 24px;
+  }
+
+  &__label {
+    padding: 0 nova-space('3');
+    white-space: nowrap;
+  }
+
+  &--vertical {
+    width: 1px;
+    height: 100%;
+    min-height: 20px;
+    background-color: var(--nova-divider-color);
+
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+}

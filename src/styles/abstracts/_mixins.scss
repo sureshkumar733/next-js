@@ -1,0 +1,75 @@
+@use 'variables' as *;
+@use 'functions' as *;
+
+// ==========================================================================
+// Nova Design System — Reusable Mixins
+// ==========================================================================
+
+@mixin nova-focus-ring($color: var(--nova-primary)) {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, #{$color} 22%, transparent);
+}
+
+@mixin nova-card-surface($elevated: false) {
+  background-color: var(--nova-surface-card);
+  border-radius: nova-radius('lg');
+  border: 1px solid var(--nova-border-color);
+  @if $elevated {
+    box-shadow: var(--nova-shadow-md);
+  } @else {
+    box-shadow: var(--nova-shadow-card);
+  }
+  transition: background-color $nova-transition-base, border-color $nova-transition-base,
+    box-shadow $nova-transition-base;
+}
+
+@mixin nova-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin nova-flex-center($inline: false) {
+  @if $inline {
+    display: inline-flex;
+  } @else {
+    display: flex;
+  }
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin nova-scrollbar($width: 6px) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--nova-scrollbar-thumb) transparent;
+
+  &::-webkit-scrollbar {
+    width: $width;
+    height: $width;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--nova-scrollbar-thumb);
+    border-radius: nova-radius('pill');
+
+    &:hover {
+      background-color: var(--nova-scrollbar-thumb-hover);
+    }
+  }
+}
+
+@mixin nova-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

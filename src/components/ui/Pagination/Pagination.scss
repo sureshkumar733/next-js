@@ -1,0 +1,66 @@
+@use 'abstracts' as *;
+
+.nova-pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: nova-space('1');
+  flex-wrap: wrap;
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: nova-radius('md');
+    background-color: var(--nova-surface-subtle);
+    color: var(--nova-text-primary);
+    font-family: inherit;
+    font-weight: nova-font-weight('medium');
+    cursor: pointer;
+    transition: background-color $nova-transition-fast, color $nova-transition-fast,
+      box-shadow $nova-transition-fast;
+
+    &--sm {
+      min-width: 28px;
+      height: 28px;
+      padding: 0 nova-space('2');
+      font-size: nova-font-size('xs');
+    }
+
+    &--md {
+      min-width: 34px;
+      height: 34px;
+      padding: 0 nova-space('2');
+      font-size: nova-font-size('sm');
+    }
+
+    &--lg {
+      min-width: 40px;
+      height: 40px;
+      padding: 0 nova-space('3');
+      font-size: nova-font-size('base');
+    }
+
+    &:hover:not(:disabled):not(&--active) {
+      background-color: var(--nova-surface-hover);
+      border-color: var(--nova-border-color);
+    }
+
+    &--active {
+      background-color: var(--nova-primary);
+      color: var(--nova-primary-contrast);
+      box-shadow: var(--nova-shadow-primary);
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+
+  &__ellipsis {
+    padding: 0 nova-space('2');
+    color: var(--nova-text-muted);
+    user-select: none;
+  }
+}

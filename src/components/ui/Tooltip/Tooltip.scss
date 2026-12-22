@@ -1,0 +1,61 @@
+@use 'abstracts' as *;
+
+.nova-tooltip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+
+  &__bubble {
+    position: absolute;
+    z-index: nova-z('tooltip');
+    padding: 0.35rem 0.65rem;
+    border-radius: nova-radius('sm');
+    background-color: #1f2233;
+    color: #ffffff;
+    font-size: nova-font-size('xs');
+    font-weight: nova-font-weight('medium');
+    white-space: nowrap;
+    box-shadow: var(--nova-shadow-md);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity $nova-transition-fast, transform $nova-transition-fast;
+
+    &--top {
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+    }
+
+    &--bottom {
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    &--left {
+      right: calc(100% + 8px);
+      top: 50%;
+      transform: translateY(-50%) translateX(4px);
+    }
+
+    &--right {
+      left: calc(100% + 8px);
+      top: 50%;
+      transform: translateY(-50%) translateX(-4px);
+    }
+
+    &--visible {
+      opacity: 1;
+
+      &.nova-tooltip__bubble--top,
+      &.nova-tooltip__bubble--bottom {
+        transform: translateX(-50%) translateY(0);
+      }
+
+      &.nova-tooltip__bubble--left,
+      &.nova-tooltip__bubble--right {
+        transform: translateY(-50%) translateX(0);
+      }
+    }
+  }
+}

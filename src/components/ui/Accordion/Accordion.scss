@@ -1,0 +1,100 @@
+@use 'abstracts' as *;
+
+.nova-accordion {
+  display: flex;
+  flex-direction: column;
+
+  &--default {
+    border: 1px solid var(--nova-border-color);
+    border-radius: nova-radius('lg');
+    background-color: var(--nova-surface-card);
+    overflow: hidden;
+
+    .nova-accordion__item + .nova-accordion__item {
+      border-top: 1px solid var(--nova-divider-color);
+    }
+  }
+
+  &--separated {
+    gap: nova-space('3');
+
+    .nova-accordion__item {
+      border: 1px solid var(--nova-border-color);
+      border-radius: nova-radius('lg');
+      background-color: var(--nova-surface-card);
+      box-shadow: var(--nova-shadow-xs);
+      overflow: hidden;
+    }
+  }
+
+  &__trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: nova-space('3');
+    padding: nova-space('4') nova-space('5');
+    border: none;
+    background: transparent;
+    color: var(--nova-text-primary);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color $nova-transition-fast;
+
+    &:hover:not(:disabled) {
+      background-color: var(--nova-surface-hover);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  &__heading {
+    display: flex;
+    align-items: center;
+    gap: nova-space('3');
+    min-width: 0;
+  }
+
+  &__icon {
+    display: inline-flex;
+    color: var(--nova-primary);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    font-size: nova-font-size('sm');
+    font-weight: nova-font-weight('semibold');
+    color: var(--nova-text-primary);
+  }
+
+  &__subtitle {
+    display: block;
+    font-size: nova-font-size('xs');
+    color: var(--nova-text-secondary);
+    margin-top: 2px;
+  }
+
+  &__chevron {
+    display: inline-flex;
+    color: var(--nova-text-muted);
+    transition: transform $nova-transition-fast;
+    flex-shrink: 0;
+
+    &--open {
+      transform: rotate(180deg);
+      color: var(--nova-primary);
+    }
+  }
+
+  &__panel {
+    padding: 0 nova-space('5') nova-space('4');
+    font-size: nova-font-size('sm');
+    color: var(--nova-text-secondary);
+    line-height: 1.6;
+  }
+}

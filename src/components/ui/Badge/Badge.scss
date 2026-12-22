@@ -1,0 +1,65 @@
+@use 'abstracts' as *;
+
+$nova-badge-colors: ('primary', 'secondary', 'success', 'danger', 'warning', 'info');
+
+.nova-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: nova-space('1');
+  font-weight: nova-font-weight('medium');
+  line-height: 1;
+  border-radius: nova-radius('sm');
+  border: 1px solid transparent;
+  white-space: nowrap;
+
+  &--sm {
+    padding: 0.2rem 0.45rem;
+    font-size: nova-font-size('2xs');
+  }
+
+  &--md {
+    padding: 0.3rem 0.6rem;
+    font-size: nova-font-size('xs');
+  }
+
+  &--lg {
+    padding: 0.4rem 0.75rem;
+    font-size: nova-font-size('sm');
+  }
+
+  &--pill {
+    border-radius: nova-radius('pill');
+  }
+
+  &--dot-only {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border-radius: nova-radius('circle');
+  }
+
+  &__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: nova-radius('circle');
+    background-color: currentColor;
+  }
+
+  @each $color in $nova-badge-colors {
+    &--#{$color}.nova-badge--soft {
+      background-color: var(--nova-#{$color}-soft);
+      color: var(--nova-#{$color});
+    }
+
+    &--#{$color}.nova-badge--solid {
+      background-color: var(--nova-#{$color});
+      color: var(--nova-#{$color}-contrast);
+    }
+
+    &--#{$color}.nova-badge--outlined {
+      background-color: transparent;
+      color: var(--nova-#{$color});
+      border-color: var(--nova-#{$color});
+    }
+  }
+}

@@ -1,0 +1,77 @@
+// ==========================================================================
+// Nova Design System — Light Theme CSS Variables
+// ==========================================================================
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  // Brand & Semantic Colors
+  --nova-primary: #7367f0;
+  --nova-primary-hover: #6458e4;
+  --nova-primary-active: #564ad8;
+  --nova-primary-soft: rgba(115, 103, 240, 0.14);
+  --nova-primary-contrast: #ffffff;
+
+  --nova-secondary: #808390;
+  --nova-secondary-hover: #6f727f;
+  --nova-secondary-soft: rgba(128, 131, 144, 0.14);
+  --nova-secondary-contrast: #ffffff;
+
+  --nova-success: #28c76f;
+  --nova-success-hover: #22b262;
+  --nova-success-soft: rgba(40, 199, 111, 0.14);
+  --nova-success-contrast: #ffffff;
+
+  --nova-danger: #ff4c51;
+  --nova-danger-hover: #e83d42;
+  --nova-danger-soft: rgba(255, 76, 81, 0.14);
+  --nova-danger-contrast: #ffffff;
+
+  --nova-warning: #ff9f43;
+  --nova-warning-hover: #f08d2f;
+  --nova-warning-soft: rgba(255, 159, 67, 0.16);
+  --nova-warning-contrast: #ffffff;
+
+  --nova-info: #00bad1;
+  --nova-info-hover: #00a4b9;
+  --nova-info-soft: rgba(0, 186, 209, 0.14);
+  --nova-info-contrast: #ffffff;
+
+  // Surfaces
+  --nova-bg-body: #f8f7fa;
+  --nova-surface-card: #ffffff;
+  --nova-surface-elevated: #ffffff;
+  --nova-surface-subtle: #f3f2f6;
+  --nova-surface-hover: rgba(47, 43, 61, 0.05);
+  --nova-surface-header: rgba(255, 255, 255, 0.88);
+  --nova-surface-sidebar: #ffffff;
+  --nova-surface-input: #ffffff;
+  --nova-surface-disabled: #f2f1f5;
+  --nova-backdrop: rgba(27, 25, 39, 0.45);
+
+  // Typography Colors
+  --nova-text-primary: #2f2b3d;
+  --nova-text-secondary: #6d6b77;
+  --nova-text-muted: #9895a4;
+  --nova-text-disabled: #b4b2be;
+
+  // Borders & Dividers
+  --nova-border-color: rgba(47, 43, 61, 0.12);
+  --nova-border-strong: rgba(47, 43, 61, 0.22);
+  --nova-divider-color: rgba(47, 43, 61, 0.09);
+
+  // Shadows
+  --nova-shadow-xs: 0 1px 3px rgba(47, 43, 61, 0.06);
+  --nova-shadow-sm: 0 2px 6px rgba(47, 43, 61, 0.08);
+  --nova-shadow-card: 0 2px 10px rgba(47, 43, 61, 0.06);
+  --nova-shadow-md: 0 4px 16px rgba(47, 43, 61, 0.1);
+  --nova-shadow-lg: 0 10px 30px rgba(47, 43, 61, 0.14);
+  --nova-shadow-primary: 0 4px 14px rgba(115, 103, 240, 0.34);
+
+  // Scrollbar & Skeleton
+  --nova-scrollbar-thumb: rgba(47, 43, 61, 0.18);
+  --nova-scrollbar-thumb-hover: rgba(47, 43, 61, 0.32);
+  --nova-skeleton-base: #eceaf2;
+  --nova-skeleton-highlight: #f6f5fa;
+}

@@ -1,0 +1,24 @@
+// ==========================================================================
+// Vuexy / Nova Design System + Bootstrap 5 — Main Stylesheet Entry Point
+// ==========================================================================
+
+@use 'themes/light';
+@use 'themes/dark';
+@use 'base/reset';
+@use 'base/typography';
+@use 'base/global';
+@use 'layout/grid';
+@use 'utilities/helpers';
+
+@import 'vuexy-variables';
+@import 'bootstrap/scss/bootstrap';
+@import 'themes';
+@import 'layout';
+
+a {
+  text-decoration: none;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}

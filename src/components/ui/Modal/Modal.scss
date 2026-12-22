@@ -1,0 +1,172 @@
+@use 'abstracts' as *;
+
+.nova-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: nova-z('modal');
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: nova-space('4');
+  background-color: var(--nova-backdrop);
+  backdrop-filter: blur(2px);
+  animation: nova-fade-in $nova-transition-fast;
+}
+
+.nova-modal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: calc(100vh - 2rem);
+  background-color: var(--nova-surface-elevated);
+  border: 1px solid var(--nova-border-color);
+  border-radius: nova-radius('xl');
+  box-shadow: var(--nova-shadow-lg);
+  overflow: hidden;
+  animation: nova-scale-in $nova-transition-base;
+
+  &--sm {
+    max-width: 400px;
+  }
+
+  &--md {
+    max-width: 540px;
+  }
+
+  &--lg {
+    max-width: 740px;
+  }
+
+  &--xl {
+    max-width: 960px;
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: nova-space('4');
+    padding: nova-space('5') nova-space('6');
+    border-bottom: 1px solid var(--nova-divider-color);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: nova-font-size('lg');
+    font-weight: nova-font-weight('semibold');
+    color: var(--nova-text-primary);
+  }
+
+  &__subtitle {
+    margin: nova-space('1') 0 0;
+    font-size: nova-font-size('xs');
+    color: var(--nova-text-secondary);
+  }
+
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: nova-radius('md');
+    border: none;
+    background: transparent;
+    color: var(--nova-text-muted);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color $nova-transition-fast, color $nova-transition-fast;
+
+    &:hover {
+      background-color: var(--nova-surface-hover);
+      color: var(--nova-text-primary);
+    }
+  }
+
+  &__body {
+    padding: nova-space('5') nova-space('6');
+    overflow-y: auto;
+    @include nova-scrollbar;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: nova-space('3');
+    padding: nova-space('4') nova-space('6');
+    border-top: 1px solid var(--nova-divider-color);
+    background-color: var(--nova-surface-subtle);
+  }
+}
+
+.nova-confirm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: nova-space('3');
+  padding: nova-space('2') 0;
+
+  &__icon {
+    width: 52px;
+    height: 52px;
+    border-radius: nova-radius('circle');
+    @include nova-flex-center;
+    font-size: 1.5rem;
+
+    &--danger {
+      background-color: var(--nova-danger-soft);
+      color: var(--nova-danger);
+    }
+
+    &--warning {
+      background-color: var(--nova-warning-soft);
+      color: var(--nova-warning);
+    }
+
+    &--primary {
+      background-color: var(--nova-primary-soft);
+      color: var(--nova-primary);
+    }
+
+    &--success {
+      background-color: var(--nova-success-soft);
+      color: var(--nova-success);
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: nova-font-size('lg');
+    font-weight: nova-font-weight('semibold');
+    color: var(--nova-text-primary);
+  }
+
+  &__desc {
+    margin: 0;
+    font-size: nova-font-size('sm');
+    color: var(--nova-text-secondary);
+    line-height: 1.5;
+  }
+}
+
+@keyframes nova-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes nova-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}

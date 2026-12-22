@@ -1,0 +1,20 @@
+@use '../abstracts' as *;
+
+// ==========================================================================
+// Nova Design System — Root Application Base Styles
+// ==========================================================================
+
+body {
+  font-family: $nova-font-family-sans;
+  font-size: nova-font-size('base');
+  line-height: 1.5;
+  color: var(--nova-text-primary);
+  background-color: var(--nova-bg-body);
+  overflow-x: hidden;
+  transition: background-color $nova-transition-base, color $nova-transition-base;
+}
+
+:focus-visible {
+  outline: 2px solid var(--nova-primary);
+  outline-offset: 2px;
+}

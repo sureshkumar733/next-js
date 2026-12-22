@@ -1,0 +1,108 @@
+@use 'abstracts' as *;
+
+$nova-toast-colors: ('primary', 'secondary', 'success', 'danger', 'warning', 'info');
+
+.nova-toast-container {
+  position: fixed;
+  z-index: nova-z('toast');
+  display: flex;
+  flex-direction: column;
+  gap: nova-space('3');
+  width: min(380px, calc(100vw - 2rem));
+  pointer-events: none;
+
+  &--top-right {
+    top: nova-space('5');
+    right: nova-space('5');
+  }
+
+  &--top-left {
+    top: nova-space('5');
+    left: nova-space('5');
+  }
+
+  &--bottom-right {
+    bottom: nova-space('5');
+    right: nova-space('5');
+  }
+
+  &--bottom-left {
+    bottom: nova-space('5');
+    left: nova-space('5');
+  }
+}
+
+.nova-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: nova-space('3');
+  padding: nova-space('4');
+  border-radius: nova-radius('lg');
+  background-color: var(--nova-surface-elevated);
+  border: 1px solid var(--nova-border-color);
+  border-left-width: 4px;
+  box-shadow: var(--nova-shadow-lg);
+  animation: nova-toast-in $nova-transition-base;
+
+  @each $color in $nova-toast-colors {
+    &--#{$color} {
+      border-left-color: var(--nova-#{$color});
+
+      .nova-toast__icon {
+        color: var(--nova-#{$color});
+      }
+    }
+  }
+
+  &__icon {
+    display: inline-flex;
+    font-size: 1.2rem;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: nova-font-size('sm');
+    font-weight: nova-font-weight('semibold');
+    color: var(--nova-text-primary);
+  }
+
+  &__desc {
+    margin-top: 2px;
+    font-size: nova-font-size('xs');
+    color: var(--nova-text-secondary);
+    line-height: 1.45;
+  }
+
+  &__close {
+    display: inline-flex;
+    border: none;
+    background: transparent;
+    color: var(--nova-text-muted);
+    cursor: pointer;
+    padding: nova-space('1');
+    border-radius: nova-radius('sm');
+
+    &:hover {
+      background-color: var(--nova-surface-hover);
+      color: var(--nova-text-primary);
+    }
+  }
+}
+
+@keyframes nova-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

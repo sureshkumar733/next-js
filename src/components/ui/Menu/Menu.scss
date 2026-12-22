@@ -1,0 +1,81 @@
+@use 'abstracts' as *;
+
+.nova-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 190px;
+  padding: nova-space('1');
+  background-color: var(--nova-surface-elevated);
+  border: 1px solid var(--nova-border-color);
+  border-radius: nova-radius('md');
+  box-shadow: var(--nova-shadow-md);
+  list-style: none;
+  margin: 0;
+
+  &__divider {
+    height: 1px;
+    margin: nova-space('1') 0;
+    background-color: var(--nova-divider-color);
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: nova-space('3');
+    width: 100%;
+    padding: nova-space('2') nova-space('3');
+    border: none;
+    background: transparent;
+    color: var(--nova-text-primary);
+    font-family: inherit;
+    font-size: nova-font-size('sm');
+    text-align: left;
+    border-radius: nova-radius('sm');
+    cursor: pointer;
+    transition: background-color $nova-transition-fast, color $nova-transition-fast;
+
+    &:hover:not(:disabled) {
+      background-color: var(--nova-surface-hover);
+    }
+
+    &--active {
+      background-color: var(--nova-primary-soft);
+      color: var(--nova-primary);
+      font-weight: nova-font-weight('medium');
+    }
+
+    &--danger {
+      color: var(--nova-danger);
+
+      &:hover:not(:disabled) {
+        background-color: var(--nova-danger-soft);
+      }
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+
+  &__left {
+    display: inline-flex;
+    align-items: center;
+    gap: nova-space('2');
+    min-width: 0;
+  }
+
+  &__icon {
+    display: inline-flex;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  &__trailing {
+    font-size: nova-font-size('xs');
+    color: var(--nova-text-muted);
+    flex-shrink: 0;
+  }
+}

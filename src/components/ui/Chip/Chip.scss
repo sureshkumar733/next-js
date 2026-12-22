@@ -1,0 +1,83 @@
+@use 'abstracts' as *;
+
+$nova-chip-colors: ('primary', 'secondary', 'success', 'danger', 'warning', 'info');
+
+.nova-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: nova-space('1');
+  border-radius: nova-radius('pill');
+  border: 1px solid transparent;
+  font-weight: nova-font-weight('medium');
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color $nova-transition-fast, opacity $nova-transition-fast;
+
+  &--sm {
+    height: 24px;
+    padding: 0 nova-space('2');
+    font-size: nova-font-size('2xs');
+  }
+
+  &--md {
+    height: 30px;
+    padding: 0 nova-space('3');
+    font-size: nova-font-size('xs');
+  }
+
+  &--lg {
+    height: 36px;
+    padding: 0 nova-space('4');
+    font-size: nova-font-size('sm');
+  }
+
+  &--clickable {
+    cursor: pointer;
+  }
+
+  &--disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  @each $color in $nova-chip-colors {
+    &--#{$color}.nova-chip--soft {
+      background-color: var(--nova-#{$color}-soft);
+      color: var(--nova-#{$color});
+    }
+
+    &--#{$color}.nova-chip--solid {
+      background-color: var(--nova-#{$color});
+      color: var(--nova-#{$color}-contrast);
+    }
+
+    &--#{$color}.nova-chip--outlined {
+      background-color: transparent;
+      border-color: var(--nova-#{$color});
+      color: var(--nova-#{$color});
+    }
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  &__remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    padding: 2px;
+    border-radius: nova-radius('circle');
+    opacity: 0.75;
+
+    &:hover:not(:disabled) {
+      opacity: 1;
+      background-color: rgba(0, 0, 0, 0.08);
+    }
+  }
+}

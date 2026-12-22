@@ -1,0 +1,122 @@
+@use 'abstracts' as *;
+
+$nova-radio-colors: ('primary', 'secondary', 'success', 'danger', 'warning', 'info');
+
+.nova-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: nova-space('2');
+
+  &__label {
+    font-size: nova-font-size('xs');
+    font-weight: nova-font-weight('medium');
+    color: var(--nova-text-primary);
+  }
+
+  &__items {
+    display: flex;
+    flex-direction: column;
+    gap: nova-space('2');
+
+    &--horizontal {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: nova-space('4');
+    }
+  }
+
+  &__helper {
+    font-size: nova-font-size('xs');
+    color: var(--nova-text-secondary);
+
+    &--error {
+      color: var(--nova-danger);
+    }
+  }
+}
+
+.nova-radio-field {
+  display: inline-flex;
+  flex-direction: column;
+  gap: nova-space('1');
+}
+
+.nova-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: nova-space('2');
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+
+  &--disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &__input {
+    @include nova-sr-only;
+  }
+
+  &__circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: nova-radius('circle');
+    border: 1.5px solid var(--nova-border-strong);
+    background-color: var(--nova-surface-input);
+    transition: border-color $nova-transition-fast, box-shadow $nova-transition-fast;
+    flex-shrink: 0;
+
+    &--sm {
+      width: 16px;
+      height: 16px;
+    }
+
+    &--md {
+      width: 18px;
+      height: 18px;
+    }
+
+    &--lg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+
+  &__dot {
+    width: 55%;
+    height: 55%;
+    border-radius: nova-radius('circle');
+    transform: scale(0);
+    transition: transform $nova-transition-fast;
+  }
+
+  &__input:focus-visible + &__circle {
+    @include nova-focus-ring(var(--nova-primary));
+  }
+
+  &__input:checked + &__circle {
+    @each $color in $nova-radio-colors {
+      &.nova-radio__circle--#{$color} {
+        border-color: var(--nova-#{$color});
+
+        .nova-radio__dot {
+          background-color: var(--nova-#{$color});
+          transform: scale(1);
+        }
+      }
+    }
+  }
+
+  &__label {
+    font-size: nova-font-size('sm');
+    color: var(--nova-text-primary);
+  }
+
+  &__helper {
+    font-size: nova-font-size('xs');
+    color: var(--nova-text-secondary);
+    padding-left: 1.6rem;
+  }
+}

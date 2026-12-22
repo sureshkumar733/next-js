@@ -1,0 +1,115 @@
+@use 'abstracts' as *;
+
+$nova-switch-colors: ('primary', 'secondary', 'success', 'danger', 'warning', 'info');
+
+.nova-switch-field {
+  display: inline-flex;
+  flex-direction: column;
+  gap: nova-space('1');
+}
+
+.nova-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: nova-space('2');
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+
+  &--left {
+    flex-direction: row-reverse;
+  }
+
+  &--disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &__input {
+    @include nova-sr-only;
+  }
+
+  &__track {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    border-radius: nova-radius('pill');
+    background-color: var(--nova-border-strong);
+    transition: background-color $nova-transition-fast, box-shadow $nova-transition-fast;
+    flex-shrink: 0;
+
+    &--sm {
+      width: 32px;
+      height: 18px;
+      padding: 2px;
+
+      .nova-switch__thumb {
+        width: 14px;
+        height: 14px;
+      }
+    }
+
+    &--md {
+      width: 40px;
+      height: 22px;
+      padding: 3px;
+
+      .nova-switch__thumb {
+        width: 16px;
+        height: 16px;
+      }
+    }
+
+    &--lg {
+      width: 48px;
+      height: 26px;
+      padding: 3px;
+
+      .nova-switch__thumb {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+
+  &__thumb {
+    border-radius: nova-radius('circle');
+    background-color: #ffffff;
+    box-shadow: var(--nova-shadow-xs);
+    transition: transform $nova-transition-fast;
+  }
+
+  &__input:focus-visible + &__track {
+    @include nova-focus-ring(var(--nova-primary));
+  }
+
+  &__input:checked + &__track {
+    @each $color in $nova-switch-colors {
+      &.nova-switch__track--#{$color} {
+        background-color: var(--nova-#{$color});
+      }
+    }
+
+    &.nova-switch__track--sm .nova-switch__thumb {
+      transform: translateX(14px);
+    }
+
+    &.nova-switch__track--md .nova-switch__thumb {
+      transform: translateX(18px);
+    }
+
+    &.nova-switch__track--lg .nova-switch__thumb {
+      transform: translateX(22px);
+    }
+  }
+
+  &__label {
+    font-size: nova-font-size('sm');
+    color: var(--nova-text-primary);
+  }
+
+  &__helper {
+    font-size: nova-font-size('xs');
+    color: var(--nova-text-secondary);
+  }
+}

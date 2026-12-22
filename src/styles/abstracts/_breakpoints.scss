@@ -1,0 +1,35 @@
+@use 'sass:map';
+
+// ==========================================================================
+// Nova Design System — Responsive Breakpoints
+// ==========================================================================
+
+$nova-breakpoints: (
+  'xs': 480px,
+  'sm': 640px,
+  'md': 768px,
+  'lg': 1024px,
+  'xl': 1280px,
+  '2xl': 1536px,
+);
+
+@mixin nova-media-up($bp) {
+  @if map.has-key($nova-breakpoints, $bp) {
+    @media (min-width: map.get($nova-breakpoints, $bp)) {
+      @content;
+    }
+  } @else {
+    @error 'Unknown breakpoint `#{$bp}` in $nova-breakpoints.';
+  }
+}
+
+@mixin nova-media-down($bp) {
+  @if map.has-key($nova-breakpoints, $bp) {
+    $value: map.get($nova-breakpoints, $bp);
+    @media (max-width: ($value - 0.02px)) {
+      @content;
+    }
+  } @else {
+    @error 'Unknown breakpoint `#{$bp}` in $nova-breakpoints.';
+  }
+}

@@ -1,0 +1,44 @@
+@use 'abstracts' as *;
+
+.nova-dropdown {
+  position: relative;
+  display: inline-flex;
+
+  &__trigger {
+    display: inline-flex;
+  }
+
+  &__panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    z-index: nova-z('dropdown');
+    min-width: 200px;
+
+    &--left {
+      left: 0;
+    }
+
+    &--right {
+      right: 0;
+    }
+  }
+
+  &__header {
+    padding: nova-space('3') nova-space('3') nova-space('2');
+    border-bottom: 1px solid var(--nova-divider-color);
+  }
+
+  &__menu-wrap {
+    background-color: var(--nova-surface-elevated);
+    border: 1px solid var(--nova-border-color);
+    border-radius: nova-radius('md');
+    box-shadow: var(--nova-shadow-lg);
+    overflow: hidden;
+
+    .nova-menu {
+      border: none;
+      box-shadow: none;
+      background: transparent;
+    }
+  }
+}

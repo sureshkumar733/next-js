@@ -1,0 +1,123 @@
+@use 'abstracts' as *;
+
+$nova-avatar-colors: ('primary', 'secondary', 'success', 'danger', 'warning', 'info');
+
+.nova-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: nova-font-weight('semibold');
+  user-select: none;
+  background-color: var(--nova-primary-soft);
+  color: var(--nova-primary);
+
+  &--sm {
+    width: 32px;
+    height: 32px;
+    font-size: nova-font-size('xs');
+  }
+
+  &--md {
+    width: 40px;
+    height: 40px;
+    font-size: nova-font-size('sm');
+  }
+
+  &--lg {
+    width: 48px;
+    height: 48px;
+    font-size: nova-font-size('md');
+  }
+
+  &--xl {
+    width: 64px;
+    height: 64px;
+    font-size: nova-font-size('xl');
+  }
+
+  &--circle {
+    border-radius: nova-radius('circle');
+
+    .nova-avatar__img {
+      border-radius: nova-radius('circle');
+    }
+  }
+
+  &--rounded {
+    border-radius: nova-radius('md');
+
+    .nova-avatar__img {
+      border-radius: nova-radius('md');
+    }
+  }
+
+  &--square {
+    border-radius: nova-radius('xs');
+
+    .nova-avatar__img {
+      border-radius: nova-radius('xs');
+    }
+  }
+
+  @each $color in $nova-avatar-colors {
+    &--#{$color} {
+      background-color: var(--nova-#{$color}-soft);
+      color: var(--nova-#{$color});
+    }
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &__status {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: nova-radius('circle');
+    border: 2px solid var(--nova-surface-card);
+
+    &--online {
+      background-color: var(--nova-success);
+    }
+
+    &--offline {
+      background-color: var(--nova-secondary);
+    }
+
+    &--away {
+      background-color: var(--nova-warning);
+    }
+
+    &--busy {
+      background-color: var(--nova-danger);
+    }
+  }
+}
+
+.nova-avatar-group {
+  display: inline-flex;
+  align-items: center;
+
+  .nova-avatar {
+    border: 2px solid var(--nova-surface-card);
+    margin-left: -10px;
+    transition: transform $nova-transition-fast;
+
+    &:first-child {
+      margin-left: 0;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+      z-index: 2;
+    }
+  }
+}

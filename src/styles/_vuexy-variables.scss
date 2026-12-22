@@ -1,0 +1,74 @@
+// ==========================================================================
+// Vuexy Bootstrap 5 Variable Overrides & Layout Tokens
+// ==========================================================================
+
+// Brand & Semantic Palette (matches QP/frontend-app Vuexy theme)
+$primary: #7367f0;
+$secondary: #808390;
+$success: #28c76f;
+$danger: #ff4c51;
+$warning: #ff9f43;
+$info: #00bad1;
+
+// Typography
+$font-family-sans-serif: var(--font-public-sans), 'Public Sans', -apple-system, BlinkMacSystemFont,
+  'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+$font-family-monospace: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, SFMono-Regular,
+  Menlo, Monaco, Consolas, monospace;
+
+$font-size-base: 0.9375rem; // 15px
+$font-size-sm: 0.8125rem;   // 13px
+$font-size-lg: 1.0625rem;   // 17px
+$line-height-base: 1.5;
+
+// Surfaces & Text (Light Mode Defaults)
+$body-bg: #f8f7fa;
+$body-color: #2f2b3d;
+$border-color: rgba(47, 43, 61, 0.12);
+
+// Radii
+$border-radius: 0.5rem;      // 8px
+$border-radius-sm: 0.375rem; // 6px
+$border-radius-lg: 0.625rem; // 10px
+$border-radius-xl: 0.875rem; // 14px
+
+// Cards
+$card-border-radius: 0.625rem;
+$card-border-width: 1px;
+$card-border-color: rgba(47, 43, 61, 0.08);
+$card-cap-bg: transparent;
+$card-box-shadow: 0 2px 10px rgba(47, 43, 61, 0.06);
+$card-spacer-y: 1.25rem;
+$card-spacer-x: 1.25rem;
+
+// Buttons & Inputs
+$btn-border-radius: 0.5rem;
+$btn-border-radius-sm: 0.375rem;
+$btn-border-radius-lg: 0.625rem;
+$btn-padding-y: 0.475rem;
+$btn-padding-x: 1.125rem;
+$btn-font-weight: 500;
+
+$input-border-radius: 0.5rem;
+$input-padding-y: 0.475rem;
+$input-padding-x: 0.875rem;
+$input-focus-border-color: $primary;
+$input-focus-box-shadow: 0 0 0 0.2rem rgba($primary, 0.18);
+
+// Tables
+$table-cell-padding-y: 0.75rem;
+$table-cell-padding-x: 1rem;
+
+// Dropdowns
+$dropdown-border-radius: 0.5rem;
+$dropdown-box-shadow: 0 10px 30px rgba(47, 43, 61, 0.14);
+
+// Layout Dimensions
+$vuexy-sidebar-width: 260px;
+$vuexy-sidebar-mini-width: 78px;
+$vuexy-header-height: 64px;
+$vuexy-content-max-width: 1440px;
+
+// Transitions
+$vuexy-transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+$vuexy-transition-base: 220ms cubic-bezier(0.4, 0, 0.2, 1);

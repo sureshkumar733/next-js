@@ -1,0 +1,33 @@
+@use '../abstracts' as *;
+
+// ==========================================================================
+// Nova Design System — Utility Classes
+// ==========================================================================
+
+.nova-sr-only {
+  @include nova-sr-only;
+}
+
+.nova-w-full {
+  width: 100%;
+}
+
+.nova-flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: nova-space('3');
+}
+
+.nova-flex-center {
+  @include nova-flex-center;
+  gap: nova-space('2');
+}
+
+.nova-mt-4 {
+  margin-top: nova-space('4');
+}
+
+.nova-mb-4 {
+  margin-bottom: nova-space('4');
+}

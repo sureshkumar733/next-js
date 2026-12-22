@@ -1,0 +1,209 @@
+// ==========================================================================
+// Vuexy Light & Dark Theme CSS Variables (synced with Bootstrap 5 data-bs-theme)
+// ==========================================================================
+
+:root,
+[data-bs-theme='light'],
+[data-theme='light'] {
+  color-scheme: light;
+
+  // Vuexy / Nova Semantic Tokens
+  --vuexy-primary: #7367f0;
+  --vuexy-primary-hover: #6458e4;
+  --vuexy-primary-active: #564ad8;
+  --vuexy-primary-soft: rgba(115, 103, 240, 0.14);
+
+  --vuexy-secondary: #808390;
+  --vuexy-secondary-soft: rgba(128, 131, 144, 0.14);
+
+  --vuexy-success: #28c76f;
+  --vuexy-success-soft: rgba(40, 199, 111, 0.14);
+
+  --vuexy-danger: #ff4c51;
+  --vuexy-danger-soft: rgba(255, 76, 81, 0.14);
+
+  --vuexy-warning: #ff9f43;
+  --vuexy-warning-soft: rgba(255, 159, 67, 0.16);
+
+  --vuexy-info: #00bad1;
+  --vuexy-info-soft: rgba(0, 186, 209, 0.14);
+
+  // Surfaces
+  --vuexy-bg-body: #f8f7fa;
+  --vuexy-surface-card: #ffffff;
+  --vuexy-surface-elevated: #ffffff;
+  --vuexy-surface-subtle: #f3f2f6;
+  --vuexy-surface-hover: rgba(47, 43, 61, 0.05);
+  --vuexy-surface-header: rgba(255, 255, 255, 0.88);
+  --vuexy-surface-sidebar: #ffffff;
+  --vuexy-surface-input: #ffffff;
+  --vuexy-backdrop: rgba(27, 25, 39, 0.45);
+
+  // Typography
+  --vuexy-text-primary: #2f2b3d;
+  --vuexy-text-secondary: #6d6b77;
+  --vuexy-text-muted: #9895a4;
+
+  // Borders & Dividers
+  --vuexy-border-color: rgba(47, 43, 61, 0.12);
+  --vuexy-divider-color: rgba(47, 43, 61, 0.09);
+
+  // Shadows
+  --vuexy-shadow-sm: 0 2px 6px rgba(47, 43, 61, 0.08);
+  --vuexy-shadow-card: 0 2px 10px rgba(47, 43, 61, 0.06);
+  --vuexy-shadow-lg: 0 10px 30px rgba(47, 43, 61, 0.14);
+  --vuexy-shadow-primary: 0 4px 14px rgba(115, 103, 240, 0.34);
+
+  // Bootstrap 5 CSS Variable Sync
+  --bs-primary: #7367f0;
+  --bs-primary-rgb: 115, 103, 240;
+  --bs-secondary: #808390;
+  --bs-secondary-rgb: 128, 131, 144;
+  --bs-success: #28c76f;
+  --bs-success-rgb: 40, 199, 111;
+  --bs-danger: #ff4c51;
+  --bs-danger-rgb: 255, 76, 81;
+  --bs-warning: #ff9f43;
+  --bs-warning-rgb: 255, 159, 67;
+  --bs-info: #00bad1;
+  --bs-info-rgb: 0, 186, 209;
+  --bs-body-bg: var(--vuexy-bg-body);
+  --bs-body-color: var(--vuexy-text-primary);
+  --bs-secondary-color: var(--vuexy-text-secondary);
+  --bs-border-color: var(--vuexy-border-color);
+  --bs-card-bg: var(--vuexy-surface-card);
+}
+
+[data-bs-theme='dark'],
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  // Vuexy / Nova Dark Semantic Tokens
+  --vuexy-primary: #7f74f2;
+  --vuexy-primary-hover: #8f85f5;
+  --vuexy-primary-active: #6b5fe8;
+  --vuexy-primary-soft: rgba(127, 116, 242, 0.18);
+
+  --vuexy-secondary: #8f93a3;
+  --vuexy-secondary-soft: rgba(143, 147, 163, 0.18);
+
+  --vuexy-success: #2dd478;
+  --vuexy-success-soft: rgba(45, 212, 120, 0.18);
+
+  --vuexy-danger: #ff5c61;
+  --vuexy-danger-soft: rgba(255, 92, 97, 0.18);
+
+  --vuexy-warning: #ffa854;
+  --vuexy-warning-soft: rgba(255, 168, 84, 0.18);
+
+  --vuexy-info: #14c9df;
+  --vuexy-info-soft: rgba(20, 201, 223, 0.18);
+
+  // Surfaces
+  --vuexy-bg-body: #25293c;
+  --vuexy-surface-card: #2f3349;
+  --vuexy-surface-elevated: #363b54;
+  --vuexy-surface-subtle: #282c40;
+  --vuexy-surface-hover: rgba(225, 222, 245, 0.06);
+  --vuexy-surface-header: rgba(47, 51, 73, 0.88);
+  --vuexy-surface-sidebar: #2f3349;
+  --vuexy-surface-input: #2b2f44;
+  --vuexy-backdrop: rgba(15, 17, 27, 0.65);
+
+  // Typography
+  --vuexy-text-primary: #e1def5;
+  --vuexy-text-secondary: #aba8c0;
+  --vuexy-text-muted: #7c7992;
+
+  // Borders & Dividers
+  --vuexy-border-color: rgba(225, 222, 245, 0.12);
+  --vuexy-divider-color: rgba(225, 222, 245, 0.09);
+
+  // Shadows
+  --vuexy-shadow-sm: 0 2px 8px rgba(12, 13, 24, 0.34);
+  --vuexy-shadow-card: 0 3px 12px rgba(12, 13, 24, 0.28);
+  --vuexy-shadow-lg: 0 12px 34px rgba(12, 13, 24, 0.52);
+  --vuexy-shadow-primary: 0 4px 14px rgba(127, 116, 242, 0.38);
+
+  // Bootstrap 5 Dark CSS Variable Sync
+  --bs-primary: #7f74f2;
+  --bs-primary-rgb: 127, 116, 242;
+  --bs-secondary: #8f93a3;
+  --bs-secondary-rgb: 143, 147, 163;
+  --bs-success: #2dd478;
+  --bs-success-rgb: 45, 212, 120;
+  --bs-danger: #ff5c61;
+  --bs-danger-rgb: 255, 92, 97;
+  --bs-warning: #ffa854;
+  --bs-warning-rgb: 255, 168, 84;
+  --bs-info: #14c9df;
+  --bs-info-rgb: 20, 201, 223;
+  --bs-body-bg: var(--vuexy-bg-body);
+  --bs-body-color: var(--vuexy-text-primary);
+  --bs-secondary-color: var(--vuexy-text-secondary);
+  --bs-tertiary-bg: var(--vuexy-surface-subtle);
+  --bs-border-color: var(--vuexy-border-color);
+  --bs-card-bg: var(--vuexy-surface-card);
+  --bs-dropdown-bg: var(--vuexy-surface-elevated);
+  --bs-modal-bg: var(--vuexy-surface-card);
+}
+
+// ==========================================================================
+// Vuexy Soft ("Label") Button & Badge Utilities for Bootstrap Base UI
+// ==========================================================================
+@each $name, $var in (
+  'primary': --vuexy-primary,
+  'secondary': --vuexy-secondary,
+  'success': --vuexy-success,
+  'danger': --vuexy-danger,
+  'warning': --vuexy-warning,
+  'info': --vuexy-info
+) {
+  .btn-label-#{$name} {
+    background-color: var(--vuexy-#{$name}-soft);
+    color: var(#{$var});
+    border-color: transparent;
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(#{$var});
+      color: #ffffff;
+      border-color: transparent;
+    }
+  }
+
+  .bg-label-#{$name} {
+    background-color: var(--vuexy-#{$name}-soft) !important;
+    color: var(#{$var}) !important;
+  }
+}
+
+.btn-primary {
+  box-shadow: var(--vuexy-shadow-primary);
+}
+
+.card {
+  background-color: var(--vuexy-surface-card);
+  border-color: var(--vuexy-border-color);
+  box-shadow: var(--vuexy-shadow-card);
+}
+
+.form-control,
+.form-select {
+  background-color: var(--vuexy-surface-input);
+  border-color: var(--vuexy-border-color);
+  color: var(--vuexy-text-primary);
+
+  &:focus {
+    background-color: var(--vuexy-surface-input);
+    border-color: var(--vuexy-primary);
+    box-shadow: 0 0 0 0.2rem var(--vuexy-primary-soft);
+    color: var(--vuexy-text-primary);
+  }
+}
+
+.dropdown-menu {
+  background-color: var(--vuexy-surface-elevated);
+  border-color: var(--vuexy-border-color);
+  box-shadow: var(--vuexy-shadow-lg);
+}

@@ -1,0 +1,52 @@
+@use 'abstracts' as *;
+
+.nova-searchbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: nova-space('2');
+  height: 38px;
+  padding: 0 nova-space('3');
+  border-radius: nova-radius('md');
+  background-color: var(--nova-surface-subtle);
+  border: 1px solid var(--nova-border-color);
+  color: var(--nova-text-muted);
+  transition: border-color $nova-transition-fast, box-shadow $nova-transition-fast,
+    background-color $nova-transition-fast;
+
+  &:focus-within {
+    background-color: var(--nova-surface-input);
+    border-color: var(--nova-primary);
+    @include nova-focus-ring(var(--nova-primary));
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--nova-text-primary);
+    font-family: inherit;
+    font-size: nova-font-size('sm');
+
+    &::placeholder {
+      color: var(--nova-text-muted);
+    }
+  }
+
+  &__kbd {
+    padding: 2px 6px;
+    border-radius: nova-radius('xs');
+    border: 1px solid var(--nova-border-color);
+    background-color: var(--nova-surface-card);
+    color: var(--nova-text-muted);
+    font-family: $nova-font-family-mono;
+    font-size: nova-font-size('2xs');
+    line-height: 1.2;
+
+    @include nova-media-down('sm') {
+      display: none;
+    }
+  }
+}

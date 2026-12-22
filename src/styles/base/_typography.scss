@@ -1,0 +1,52 @@
+@use '../abstracts' as *;
+
+// ==========================================================================
+// Nova Design System — Typography Utilities
+// ==========================================================================
+
+.nova-heading-1 {
+  margin: 0;
+  font-size: nova-font-size('3xl');
+  font-weight: nova-font-weight('semibold');
+  line-height: 1.2;
+  color: var(--nova-text-primary);
+}
+
+.nova-heading-2 {
+  margin: 0;
+  font-size: nova-font-size('2xl');
+  font-weight: nova-font-weight('semibold');
+  line-height: 1.25;
+  color: var(--nova-text-primary);
+}
+
+.nova-heading-3 {
+  margin: 0;
+  font-size: nova-font-size('xl');
+  font-weight: nova-font-weight('semibold');
+  line-height: 1.3;
+  color: var(--nova-text-primary);
+}
+
+.nova-heading-4 {
+  margin: 0;
+  font-size: nova-font-size('lg');
+  font-weight: nova-font-weight('semibold');
+  line-height: 1.35;
+  color: var(--nova-text-primary);
+}
+
+.nova-text-body {
+  margin: 0;
+  font-size: nova-font-size('base');
+  color: var(--nova-text-primary);
+}
+
+.nova-text-muted {
+  color: var(--nova-text-secondary);
+  font-size: nova-font-size('sm');
+}
+
+.nova-text-mono {
+  font-family: $nova-font-family-mono;
+}

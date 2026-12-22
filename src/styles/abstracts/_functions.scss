@@ -1,0 +1,48 @@
+@use 'sass:map';
+@use 'variables' as *;
+
+// ==========================================================================
+// Nova Design System — Functions
+// ==========================================================================
+
+@function nova-space($key) {
+  @if map.has-key($nova-spacing, '#{$key}') {
+    @return map.get($nova-spacing, '#{$key}');
+  }
+  @error 'Unknown spacing key `#{$key}` in $nova-spacing.';
+}
+
+@function nova-font-size($key) {
+  @if map.has-key($nova-font-sizes, '#{$key}') {
+    @return map.get($nova-font-sizes, '#{$key}');
+  }
+  @error 'Unknown font-size key `#{$key}` in $nova-font-sizes.';
+}
+
+@function nova-font-weight($key) {
+  @if map.has-key($nova-font-weights, '#{$key}') {
+    @return map.get($nova-font-weights, '#{$key}');
+  }
+  @error 'Unknown font-weight key `#{$key}` in $nova-font-weights.';
+}
+
+@function nova-radius($key) {
+  @if map.has-key($nova-radii, '#{$key}') {
+    @return map.get($nova-radii, '#{$key}');
+  }
+  @error 'Unknown radius key `#{$key}` in $nova-radii.';
+}
+
+@function nova-z($layer) {
+  @if map.has-key($nova-z-index, '#{$layer}') {
+    @return map.get($nova-z-index, '#{$layer}');
+  }
+  @error 'Unknown z-index layer `#{$layer}` in $nova-z-index.';
+}
+
+@function nova-color($name) {
+  @if map.has-key($nova-palette, '#{$name}') {
+    @return map.get($nova-palette, '#{$name}');
+  }
+  @error 'Unknown color `#{$name}` in $nova-palette.';
+}

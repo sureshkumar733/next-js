@@ -1,0 +1,51 @@
+@use 'abstracts' as *;
+
+.nova-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: nova-space('2');
+  font-size: nova-font-size('xs');
+
+  &__list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: nova-space('2');
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: nova-space('2');
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: nova-space('1');
+    color: var(--nova-primary);
+    text-decoration: none;
+    font-weight: nova-font-weight('medium');
+    transition: opacity $nova-transition-fast;
+
+    &:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+  }
+
+  &__current {
+    color: var(--nova-text-secondary);
+    font-weight: nova-font-weight('medium');
+  }
+
+  &__separator {
+    color: var(--nova-text-muted);
+    display: inline-flex;
+    align-items: center;
+  }
+}

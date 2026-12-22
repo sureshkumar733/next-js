@@ -1,0 +1,147 @@
+@use 'abstracts' as *;
+
+$nova-btn-colors: ('primary', 'secondary', 'success', 'danger', 'warning', 'info');
+
+.nova-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: nova-space('2');
+  font-family: inherit;
+  font-weight: nova-font-weight('medium');
+  line-height: 1;
+  border-radius: nova-radius('md');
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color $nova-transition-fast, color $nova-transition-fast,
+    border-color $nova-transition-fast, box-shadow $nova-transition-fast,
+    transform $nova-transition-fast, opacity $nova-transition-fast;
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  // Sizes
+  &--sm {
+    height: 32px;
+    padding: 0 nova-space('3');
+    font-size: nova-font-size('xs');
+
+    &.nova-btn--icon-only {
+      width: 32px;
+      padding: 0;
+    }
+  }
+
+  &--md {
+    height: 38px;
+    padding: 0 nova-space('4');
+    font-size: nova-font-size('sm');
+
+    &.nova-btn--icon-only {
+      width: 38px;
+      padding: 0;
+    }
+  }
+
+  &--lg {
+    height: 46px;
+    padding: 0 nova-space('6');
+    font-size: nova-font-size('base');
+
+    &.nova-btn--icon-only {
+      width: 46px;
+      padding: 0;
+    }
+  }
+
+  &--full-width {
+    width: 100%;
+  }
+
+  &--rounded {
+    border-radius: nova-radius('pill');
+  }
+
+  &--loading {
+    cursor: progress;
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1em;
+    flex-shrink: 0;
+  }
+
+  // Color & Appearance Matrix
+  @each $color in $nova-btn-colors {
+    &--#{$color}.nova-btn--solid {
+      background-color: var(--nova-#{$color});
+      color: var(--nova-#{$color}-contrast);
+      border-color: var(--nova-#{$color});
+
+      @if $color == 'primary' {
+        box-shadow: var(--nova-shadow-primary);
+      } @else {
+        box-shadow: var(--nova-shadow-xs);
+      }
+
+      &:hover:not(:disabled) {
+        background-color: var(--nova-#{$color}-hover);
+        border-color: var(--nova-#{$color}-hover);
+      }
+    }
+
+    &--#{$color}.nova-btn--soft {
+      background-color: var(--nova-#{$color}-soft);
+      color: var(--nova-#{$color});
+      border-color: transparent;
+
+      &:hover:not(:disabled) {
+        background-color: color-mix(in srgb, var(--nova-#{$color}) 22%, transparent);
+      }
+    }
+
+    &--#{$color}.nova-btn--outlined {
+      background-color: transparent;
+      color: var(--nova-#{$color});
+      border-color: var(--nova-#{$color});
+
+      &:hover:not(:disabled) {
+        background-color: var(--nova-#{$color}-soft);
+      }
+    }
+
+    &--#{$color}.nova-btn--text {
+      background-color: transparent;
+      color: var(--nova-#{$color});
+      border-color: transparent;
+
+      &:hover:not(:disabled) {
+        background-color: var(--nova-#{$color}-soft);
+      }
+    }
+
+    &--#{$color}.nova-btn--ghost {
+      background-color: transparent;
+      color: var(--nova-text-primary);
+      border-color: transparent;
+
+      &:hover:not(:disabled) {
+        background-color: var(--nova-surface-hover);
+        color: var(--nova-#{$color});
+      }
+    }
+  }
+}

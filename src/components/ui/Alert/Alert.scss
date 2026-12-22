@@ -1,0 +1,71 @@
+@use 'abstracts' as *;
+
+$nova-alert-colors: ('primary', 'secondary', 'success', 'danger', 'warning', 'info');
+
+.nova-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: nova-space('3');
+  padding: nova-space('3') nova-space('4');
+  border-radius: nova-radius('md');
+  border: 1px solid transparent;
+  font-size: nova-font-size('sm');
+  line-height: 1.5;
+
+  @each $color in $nova-alert-colors {
+    &--#{$color}.nova-alert--soft {
+      background-color: var(--nova-#{$color}-soft);
+      color: var(--nova-#{$color});
+      border-color: color-mix(in srgb, var(--nova-#{$color}) 25%, transparent);
+    }
+
+    &--#{$color}.nova-alert--outlined {
+      background-color: transparent;
+      color: var(--nova-#{$color});
+      border-color: var(--nova-#{$color});
+    }
+
+    &--#{$color}.nova-alert--solid {
+      background-color: var(--nova-#{$color});
+      color: var(--nova-#{$color}-contrast);
+      border-color: var(--nova-#{$color});
+    }
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    font-size: 1.15rem;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    font-weight: nova-font-weight('semibold');
+    margin-bottom: 2px;
+  }
+
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    padding: nova-space('1');
+    border-radius: nova-radius('sm');
+    opacity: 0.75;
+    flex-shrink: 0;
+
+    &:hover {
+      opacity: 1;
+      background-color: rgba(0, 0, 0, 0.08);
+    }
+  }
+}

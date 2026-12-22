@@ -1,0 +1,68 @@
+@use '../abstracts' as *;
+
+// ==========================================================================
+// Nova Design System — Responsive Grid & Layout Helpers
+// ==========================================================================
+
+.nova-grid {
+  display: grid;
+  gap: nova-space('5');
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.nova-col-12 {
+  grid-column: span 12 / span 12;
+}
+
+.nova-col-6 {
+  grid-column: span 12 / span 12;
+
+  @include nova-media-up('md') {
+    grid-column: span 6 / span 6;
+  }
+}
+
+.nova-col-4 {
+  grid-column: span 12 / span 12;
+
+  @include nova-media-up('md') {
+    grid-column: span 6 / span 6;
+  }
+
+  @include nova-media-up('xl') {
+    grid-column: span 4 / span 4;
+  }
+}
+
+.nova-col-3 {
+  grid-column: span 12 / span 12;
+
+  @include nova-media-up('sm') {
+    grid-column: span 6 / span 6;
+  }
+
+  @include nova-media-up('xl') {
+    grid-column: span 3 / span 3;
+  }
+}
+
+.nova-col-8 {
+  grid-column: span 12 / span 12;
+
+  @include nova-media-up('lg') {
+    grid-column: span 8 / span 8;
+  }
+}
+
+.nova-stack {
+  display: flex;
+  flex-direction: column;
+  gap: nova-space('5');
+}
+
+.nova-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: nova-space('3');
+}
